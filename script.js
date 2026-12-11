@@ -1,3 +1,4 @@
+
 document.querySelector("#openModal").addEventListener("click", ()=> {
     document.querySelector("#productForm").style.display = "block";
 });
@@ -28,11 +29,23 @@ document.querySelector("#submitButton").addEventListener("click", (e)=> {
     const quantityCell = document.createElement("td");
     quantityCell.textContent = product.quantite;
     // ----------------------------------------------------------------------
+    const actionsCell = document.createElement("td");
+    const deleteImg = document.createElement("img");
+    deleteImg.src = "images/delete.png";
+    deleteImg.setAttribute("class", "btn_delete");
+    deleteImg.addEventListener("click", ()=> {
+        newRow.remove();
+    });
+    actionsCell.appendChild(deleteImg);
+    // ----------------------------------------------------------------------
     newRow.appendChild(idCell);
     newRow.appendChild(designationCell);
     newRow.appendChild(priceCell);
     newRow.appendChild(quantityCell);
+    newRow.appendChild(actionsCell);
     // ----------------------------------------------------------------------
     productList.appendChild(newRow);
     document.querySelector("#productForm").style.display = "none";
+    //Vider le formulaire après l'ajout du produit
+    document.querySelector("#form").reset()
 })

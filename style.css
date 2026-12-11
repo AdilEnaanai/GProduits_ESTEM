@@ -87,3 +87,11 @@ table {
         opacity: 1;
     }
 }
+
+
+
+.btn_delete {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
