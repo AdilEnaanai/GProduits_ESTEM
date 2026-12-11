@@ -1,4 +1,8 @@
 
+
+
+const productList = document.querySelector("#productTableBody");
+
 document.querySelector("#openModal").addEventListener("click", ()=> {
     document.querySelector("#productForm").style.display = "block";
 });
@@ -11,7 +15,29 @@ document.querySelector("#submitButton").addEventListener("click", (e)=> {
     e.preventDefault();
     const formData = new FormData(document.querySelector("#form"));
     const product = Object.fromEntries(formData.entries());
-    const productList = document.querySelector("#productTableBody");
+    
+    addProductToTable(product);
+
+
+
+
+    document.querySelector("#productForm").style.display = "none";  
+    //Enregistrer le produit dans le localStorage
+    localStorage.setItem(product.id, JSON.stringify(product));
+    //Vider le formulaire après l'ajout du produit
+    document.querySelector("#form").reset()
+})
+
+window.addEventListener("load", ()=> {
+    //Récupérer les produits du localStorage et les afficher dans le tableau
+    for (let i = 0; i < localStorage.length; i++) {
+        const idProd = localStorage.key(i);
+        const product = JSON.parse(localStorage.getItem(idProd));
+        addProductToTable(product);
+    }
+});
+
+addProductToTable = (product) => {   
     //Créer une nouvelle ligne
     // ----------------------------------------------------------------------
     const newRow = document.createElement("tr");
@@ -35,6 +61,8 @@ document.querySelector("#submitButton").addEventListener("click", (e)=> {
     deleteImg.setAttribute("class", "btn_delete");
     deleteImg.addEventListener("click", ()=> {
         newRow.remove();
+        //Supprimer le produit du localStorage
+        localStorage.removeItem(product.id);
     });
     actionsCell.appendChild(deleteImg);
     // ----------------------------------------------------------------------
@@ -45,7 +73,4 @@ document.querySelector("#submitButton").addEventListener("click", (e)=> {
     newRow.appendChild(actionsCell);
     // ----------------------------------------------------------------------
     productList.appendChild(newRow);
-    document.querySelector("#productForm").style.display = "none";
-    //Vider le formulaire après l'ajout du produit
-    document.querySelector("#form").reset()
-})
+}
